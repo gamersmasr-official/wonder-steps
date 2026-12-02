@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14123a">
+<title>Wonder Steps</title>
+<style>
+:root{--navy:#14123a;--ink:#1d1b3a;--mut:#6f6d86;--line:#ebe8f3;--bg:#f6f4fb;--card:#fff;--ac:#6b5cff;--ac2:#a78bfa;--gold:#e8b44c;--ok:#18a874;--bad:#e5484d;--kid:#ff8a5c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;position:relative}
+.screen{flex:1;display:flex;flex-direction:column;padding:20px 22px 28px;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* welcome */
+.welcome{background:radial-gradient(120% 80% at 50% 0%,#2a2570 0%,var(--navy) 60%);color:#fff;justify-content:space-between;align-items:center;text-align:center;padding-top:70px}
+.logo{width:96px;height:96px;border-radius:28px;background:linear-gradient(145deg,var(--ac),var(--ac2));display:grid;place-items:center;font-size:46px;box-shadow:0 18px 40px #6b5cff55;margin:0 auto 26px}
+.welcome h1{font-size:38px;letter-spacing:.5px;margin:0 0 10px;font-weight:700;direction:ltr}
+.welcome p{color:#c9c6ee;line-height:1.8;font-size:17px;margin:0 auto;max-width:300px}
+.welcome .foot{width:100%}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:17px;font:inherit;font-size:17px;font-weight:600;background:var(--ac);color:#fff;cursor:pointer;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.98)}.btn.light{background:#fff;color:var(--navy)}.btn.ghost{background:transparent;color:var(--ac);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.45}
+.small{font-size:13px;color:#9a97c4;margin-top:14px}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.back{border:0;background:#fff;width:42px;height:42px;border-radius:14px;box-shadow:0 1px 3px #0001;font-size:18px;cursor:pointer;color:var(--ink)}
+.pill{background:#fff;border-radius:20px;padding:8px 14px;font-weight:600;font-size:14px;box-shadow:0 1px 3px #0001}
+.pill b{color:var(--gold)}
+h2.t{font-size:26px;margin:0 0 6px;font-weight:700}p.sub{color:var(--mut);margin:0 0 24px;line-height:1.7}
+/* choose */
+.choice{display:flex;flex-direction:column;gap:16px}
+.who{border:0;border-radius:24px;padding:26px 22px;text-align:right;cursor:pointer;color:#fff;display:flex;align-items:center;gap:18px;font:inherit;box-shadow:0 14px 30px #0002}
+.who .ic{font-size:44px;width:76px;height:76px;border-radius:22px;background:#ffffff2e;display:grid;place-items:center;flex:none}
+.who h3{margin:0 0 4px;font-size:22px}.who span{opacity:.9;font-size:14px;line-height:1.6}
+.who.kids{background:linear-gradient(135deg,#ff9a6c,#ff6f91)}.who.adults{background:linear-gradient(135deg,#5b50f0,#7c6cff)}
+/* course list */
+.unit{display:flex;align-items:center;gap:14px;background:var(--card);border:0;width:100%;text-align:right;font:inherit;padding:16px;border-radius:20px;margin-bottom:12px;box-shadow:0 1px 4px #1d1b3a0d;cursor:pointer}
+.unit .ic{width:54px;height:54px;border-radius:16px;background:var(--bg);display:grid;place-items:center;font-size:28px;flex:none}
+.unit .tx{flex:1}.unit b{display:block;font-size:17px}.unit small{color:var(--mut)}
+.unit .st{font-size:15px;color:var(--gold);letter-spacing:2px;direction:ltr}
+.unit.voice .ic{background:#ece9ff}
+.sec{font-size:13px;color:var(--mut);margin:20px 4px 10px;font-weight:600}
+/* lesson */
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:0 0 22px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:6px;transition:width .4s}
+.stage{background:var(--card);border-radius:28px;padding:30px 20px 24px;text-align:center;box-shadow:0 10px 30px #1d1b3a12}
+.pic{font-size:96px;line-height:1.1;margin-bottom:10px}
+.en{font-size:40px;font-weight:700;direction:ltr;letter-spacing:.3px}.ar{color:var(--mut);font-size:19px;margin-top:6px}
+.acts{display:flex;gap:10px;justify-content:center;margin:22px 0 6px}
+.chip{border:0;background:var(--bg);color:var(--ink);padding:12px 18px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer}
+.mic{width:84px;height:84px;border-radius:50%;border:0;background:linear-gradient(145deg,var(--ac),var(--ac2));color:#fff;font-size:34px;cursor:pointer;margin:14px auto 4px;display:grid;place-items:center;box-shadow:0 12px 26px #6b5cff55}
+.mic.on{animation:pulse 1.1s infinite;background:var(--bad)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #e5484d66}100%{box-shadow:0 0 0 22px #e5484d00}}
+.hint{font-size:13px;color:var(--mut)}
+.fb{min-height:48px;margin-top:10px;font-weight:600;line-height:1.6;font-size:16px}.good{color:var(--ok)}.bad{color:var(--bad)}.neu{color:var(--mut)}
+.alert{background:#fff4e5;border:1px solid #ffd9a0;color:#7a4b00;border-radius:16px;padding:14px;text-align:right;font-size:14px;line-height:1.8;margin-top:12px}
+.tin{display:flex;gap:8px;margin-top:12px;direction:ltr}.tin input{flex:1;font:inherit;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:16px}
+.tin button{border:0;background:var(--ac);color:#fff;border-radius:14px;padding:0 18px;font:inherit;font-weight:600}
+.next{margin-top:18px}
+/* quiz */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:16px 8px;font:inherit;font-size:18px;font-weight:600;direction:ltr;cursor:pointer}
+.opt.right{border-color:var(--ok);background:#e9f8f1}.opt.wrong{border-color:var(--bad);background:#fdecec}
+/* dialog */
+.chat{direction:ltr;display:flex;flex-direction:column;gap:10px;margin:6px 0 14px}
+.bub{max-width:82%;padding:12px 16px;border-radius:20px;font-size:17px;line-height:1.5;direction:ltr;text-align:left}
+.bub.bot{background:#fff;box-shadow:0 1px 4px #1d1b3a12;border-bottom-left-radius:6px;align-self:flex-start}
+.bub.me{background:var(--ac);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.who-line{display:flex;align-items:center;gap:12px;margin-bottom:12px}.who-line .ic{font-size:34px;width:54px;height:54px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px #1d1b3a12}
+.try{background:#fff;border-radius:18px;padding:12px 14px;text-align:center;color:var(--mut);font-size:14px}.try b{display:block;color:var(--ink);font-size:18px;direction:ltr;margin-top:2px}
+.done{text-align:center}.done .pic{font-size:72px}
+</style>
+</head>
+<body><div class="app" id="app"></div>
+<script>
+const COURSES={
+kids:{title:"الأطفال",icon:"🧒",units:[
+ {id:"k1",name:"الألوان",icon:"🎨",items:[["red","أحمر","🔴"],["blue","أزرق","🔵"],["green","أخضر","🟢"],["yellow","أصفر","🟡"],["black","أسود","⚫"],["white","أبيض","⚪"]]},
+ {id:"k2",name:"الحيوانات",icon:"🐶",items:[["cat","قطة","🐱"],["dog","كلب","🐶"],["bird","عصفور","🐦"],["fish","سمكة","🐟"],["horse","حصان","🐴"],["cow","بقرة","🐮"]]},
+ {id:"k3",name:"الأرقام",icon:"🔢",items:[["one","واحد","1️⃣"],["two","اتنين","2️⃣"],["three","تلاتة","3️⃣"],["four","أربعة","4️⃣"],["five","خمسة","5️⃣"],["six","ستة","6️⃣"]]},
+ {id:"k4",name:"الحروف A - F",icon:"🔤",items:[["apple","A لـ تفاحة","🍎"],["ball","B لـ كورة","⚽"],["cat","C لـ قطة","🐱"],["dog","D لـ كلب","🐶"],["egg","E لـ بيضة","🥚"],["fish","F لـ سمكة","🐟"]]}],
+ dialog:{title:"اتكلم مع ليو",who:"🦁",steps:[
+ {b:"Hello! I am Leo. What is your name?",hint:"My name is Sam",ok:["my name is","i am","im"],say:"My name is Sam"},
+ {b:"Nice to meet you! What color do you like?",hint:"I like red",ok:["i like"],say:"I like red"},
+ {b:"Great! Can you count? Say one, two, three.",hint:"One, two, three",ok:["one two three"],say:"one two three"}]}},
+adults:{title:"الكبار",icon:"🧑",units:[
+ {id:"a1",name:"التحيات",icon:"👋",items:[["Hello","مرحبا","👋"],["Good morning","صباح الخير","🌅"],["Good evening","مساء الخير","🌆"],["Thank you","شكرا","🙏"],["Please","من فضلك","🤝"],["Goodbye","مع السلامة","👋"]]},
+ {id:"a2",name:"التعريف بالنفس",icon:"🪪",items:[["My name is Ali","اسمي علي","🪪"],["I am from Egypt","أنا من مصر","🇪🇬"],["I am a teacher","أنا مدرس","👨‍🏫"],["Nice to meet you","تشرفت بمعرفتك","🤝"],["How are you","ازيك","🙂"],["I am fine","أنا كويس","👍"]]},
+ {id:"a3",name:"في الكافيه والمحلات",icon:"☕",items:[["I want water","عاوز مياه","💧"],["How much is this","بكام ده","💰"],["The bill please","الحساب لو سمحت","🧾"],["Where is the toilet","فين الحمام","🚻"],["I do not understand","مش فاهم","🤷"],["Can you repeat","ممكن تعيد","🔁"]]}],
+ dialog:{title:"اتكلم مع آنا في الكافيه",who:"👩‍🍳",steps:[
+ {b:"Good morning! What would you like?",hint:"I would like a coffee",ok:["i want","i would like","coffee"],say:"I would like a coffee"},
+ {b:"Sure. Anything else?",hint:"No, thank you",ok:["no thank","thank you","water"],say:"No, thank you"},
+ {b:"That is five dollars.",hint:"Here you are",ok:["here you","thank you","how much"],say:"Here you are"}]}}};
+let S={stars:0,done:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem("ws2")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("ws2",JSON.stringify(S))}catch(e){}};
+const app=document.getElementById("app"),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const view=h=>{app.innerHTML=h;window.scrollTo(0,0)};
+// ---- voice ----
+function speak(t,slow,cb){if(!window.speechSynthesis){cb&&cb();return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=slow?.55:.9;
+ const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+ let d=0;const f=()=>{if(!d){d=1;cb&&cb()}};u.onend=f;u.onerror=f;speechSynthesis.speak(u)}
+const norm=s=>s.toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();
+function lev(a,b){const m=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return m[a.length][b.length]}
+function score(heard,target){const h=norm(heard).split(" ").filter(Boolean),t=norm(target).split(" ").filter(Boolean);if(!t.length)return 0;let hit=0;t.forEach(w=>{if(h.some(x=>x==w||lev(x,w)<=(w.length>4?1:0)))hit++});return Math.round(hit/t.length*100)}
+// mic with explicit permission request and clear reasons
+async function listen(onres,onerr,onstart){
+ if(!window.isSecureContext)return onerr("insecure");
+ if(!SR)return onerr("no-sr");
+ try{if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop())}}
+ catch(e){return onerr(e&&e.name=="NotFoundError"?"no-mic":"denied")}
+ const r=new SR();r.lang="en-US";r.interimResults=false;r.maxAlternatives=3;let got=false;
+ r.onstart=()=>onstart&&onstart();
+ r.onresult=e=>{got=true;onres([...e.results[0]].map(x=>x.transcript))};
+ r.onerror=e=>{if(got)return;got=true;onerr(e.error=="not-allowed"||e.error=="service-not-allowed"?"denied":e.error=="no-speech"?"none":e.error=="network"?"network":"other")};
+ r.onend=()=>{if(!got)onerr("none")};
+ try{r.start()}catch(e){onerr("other")}}
+const MSG={insecure:"الميكروفون محتاج رابط آمن (https). افتح التطبيق من الرابط الرسمي مش من ملف على الموبايل.",
+"no-sr":"المتصفح ده مبيدعمش التعرف على الصوت. جرب Chrome على أندرويد أو Safari على آيفون.",
+denied:"الميكروفون متقفل لهذا الموقع. دوس على أيقونة القفل جنب الرابط واختار السماح بالميكروفون، وبعدين جرب تاني.",
+"no-mic":"مش لاقي ميكروفون في الجهاز.",network:"التعرف على الصوت محتاج إنترنت. اتأكد من الاتصال.",
+none:"ما سمعتش حاجة. دوس على الميكروفون وقول الكلمة بصوت واضح.",other:"حصلت مشكلة في الميكروفون. جرب تاني أو اكتب الإجابة."};
+const needsTyping=e=>["insecure","no-sr","denied","no-mic","other"].includes(e);
+const typeBox=(fn)=>`<div class="tin"><input id="ti" placeholder="type here" autocomplete="off" onkeydown="if(event.key=='Enter')${fn}(document.getElementById('ti').value)"><button onclick="${fn}(document.getElementById('ti').value)">OK</button></div>`;
+const star=n=>{S.stars+=n;save()};
+const bar=(m)=>`<div class="top"><button class="back" onclick="${m}" aria-label="رجوع">→</button><div class="pill"><b>★</b> ${S.stars}</div></div>`;
+// ---- screens ----
+function welcome(){view(`<div class="screen welcome"><div></div><div><div class="logo">✨</div><h1>Wonder Steps</h1><p>تعلّم الإنجليزية من الصفر، خطوة خطوة، بالصوت والصورة.</p></div>
+<div class="foot"><button class="btn light" onclick="choose()">ابدأ</button><div class="small">نسخة تجريبية</div></div></div>`)}
+function choose(){view(`<div class="screen">${bar("welcome()")}<h2 class="t">مين هيتعلم؟</h2><p class="sub">اختار المستوى المناسب. كلهم بيبدأوا من الصفر.</p>
+<div class="choice"><button class="who kids" onclick="courses('kids')"><div class="ic">🧒</div><div><h3>الأطفال</h3><span>صور وألوان وحيوانات وألعاب صوتية</span></div></button>
+<button class="who adults" onclick="courses('adults')"><div class="ic">🧑</div><div><h3>الكبار</h3><span>جمل عملية للحياة والشغل والسفر</span></div></button></div></div>`)}
+function courses(m){const C=COURSES[m];view(`<div class="screen">${bar("choose()")}<h2 class="t">كورس ${C.title}</h2><p class="sub">ابدأ من الأول وكمّل بالترتيب.</p>
+${C.units.map((u,i)=>`<button class="unit" onclick="lesson('${m}',${i})"><div class="ic">${u.icon}</div><div class="tx"><b>${u.name}</b><small>${u.items.length} كلمات</small></div><div class="st">${S.done[u.id]?"★".repeat(S.done[u.id]):"›"}</div></button>`).join("")}
+<div class="sec">تدريب على المحادثة</div><button class="unit voice" onclick="dialog('${m}')"><div class="ic">${C.dialog.who}</div><div class="tx"><b>${C.dialog.title}</b><small>صديق صوتي بيحاورك</small></div><div class="st">›</div></button></div>`)}
+let cur;
+function lesson(m,ui){cur={m,ui,u:COURSES[m].units[ui],i:0,right:0};learn()}
+function learn(){const {u,i,m}=cur,it=u.items[i];
+ view(`<div class="screen">${bar(`courses('${m}')`)}<div class="prog"><i style="width:${i/(u.items.length+5)*100}%"></i></div>
+ <div class="stage"><div class="pic">${it[2]}</div><div class="en">${esc(it[0])}</div><div class="ar">${esc(it[1])}</div>
+ <div class="acts"><button class="chip" onclick="speak(cur.u.items[cur.i][0])">🔊 اسمع</button><button class="chip" onclick="speak(cur.u.items[cur.i][0],true)">🐢 ببطء</button></div>
+ <button class="mic" id="mic" onclick="rep()" aria-label="رددها">🎤</button><div class="hint">دوس وقول الكلمة</div><div class="fb" id="fb"></div><div id="tb"></div></div>
+ <div class="next"><button class="btn" onclick="nextCard()">${i==u.items.length-1?"ابدأ الاختبار":"التالي"}</button></div></div>`);
+ setTimeout(()=>speak(it[0]),300)}
+function rep(){const it=cur.u.items[cur.i],fb=document.getElementById("fb"),mic=document.getElementById("mic");
+ fb.className="fb neu";fb.textContent="بيطلب إذن الميكروفون...";
+ listen(a=>{mic.classList.remove("on");let best=-1,h="";a.forEach(x=>{const s=score(x,it[0]);if(s>best){best=s;h=x}});
+  if(best>=100){fb.className="fb good";fb.textContent="ممتاز! ✔  سمعتك: "+h;star(1)}
+  else if(best>=50){fb.className="fb neu";fb.textContent="قريب. سمعتك: \""+h+"\". جرب تاني."}
+  else{fb.className="fb bad";fb.textContent="سمعتك: \""+h+"\". اسمعها وجرب تاني."}},
+ e=>{mic.classList.remove("on");fb.className="fb bad";fb.innerHTML=`<div class="alert">${MSG[e]||MSG.other}</div>`;if(needsTyping(e))document.getElementById("tb").innerHTML=typeBox("chk")},
+ ()=>{mic.classList.add("on");fb.className="fb neu";fb.textContent="اتكلم دلوقتي..."})}
+function chk(v){const it=cur.u.items[cur.i],fb=document.getElementById("fb"),ok=score(v,it[0])>=100;fb.innerHTML="";fb.className="fb "+(ok?"good":"bad");fb.textContent=ok?"صح! ✔":"مش مظبوط، جرب تاني";if(ok)star(1)}
+function nextCard(){window.speechSynthesis&&speechSynthesis.cancel();if(cur.i<cur.u.items.length-1){cur.i++;learn()}else{cur.q=0;cur.order=[...cur.u.items.keys()].sort(()=>Math.random()-.5).slice(0,5);quiz()}}
+function quiz(){const {u,m}=cur;if(cur.q>=cur.order.length)return finish();const it=u.items[cur.order[cur.q]];
+ const opts=[it,...u.items.filter(x=>x!==it).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+ view(`<div class="screen">${bar(`courses('${m}')`)}<div class="prog"><i style="width:${(u.items.length+cur.q)/(u.items.length+5)*100}%"></i></div>
+ <div class="stage"><div class="hint">اختبار سريع</div><div class="pic">${it[2]}</div><div class="acts"><button class="chip" onclick="speak(cur.u.items[cur.order[cur.q]][0])">🔊 اسمع</button></div>
+ <div class="opts">${opts.map(o=>`<button class="opt" data-r="${o===it?1:0}" onclick="ans(this)">${esc(o[0])}</button>`).join("")}</div><div class="fb" id="fb"></div></div></div>`);speak(it[0])}
+function ans(b){const all=document.querySelectorAll(".opt");if(all[0].dataset.l)return;all.forEach(x=>{x.dataset.l=1;if(x.dataset.r=="1")x.classList.add("right")});const ok=b.dataset.r=="1";
+ if(ok){cur.right++;star(1)}else b.classList.add("wrong");
+ const fb=document.getElementById("fb");fb.className="fb "+(ok?"good":"bad");fb.textContent=ok?"صح! ✔":"الإجابة الصح بالأخضر";setTimeout(()=>{cur.q++;quiz()},1100)}
+function finish(){const n=cur.right,st=n>=5?3:n>=3?2:1;S.done[cur.u.id]=Math.max(S.done[cur.u.id]||0,st);save();
+ view(`<div class="screen">${bar(`courses('${cur.m}')`)}<div class="stage done"><div class="pic" style="color:var(--gold)">${"★".repeat(st)}</div><h2 class="t">أحسنت!</h2><p class="sub">${n} من ${cur.order.length} إجابات صح</p>
+ <button class="btn" onclick="courses('${cur.m}')">كمّل</button><div style="height:10px"></div><button class="btn ghost" onclick="lesson('${cur.m}',${cur.ui})">كرر الدرس</button></div></div>`)}
+// ---- voice partner ----
+let D;
+function dialog(m){D={m,d:COURSES[m].dialog,i:0,log:[]};dstep()}
+function dview(foot){const d=D.d;view(`<div class="screen">${bar(`courses('${D.m}')`)}<div class="who-line"><div class="ic">${d.who}</div><div><b>${d.title}</b><div class="hint">محادثة صوتية بالإنجليزي</div></div></div>
+ <div class="chat">${D.log.map(l=>`<div class="bub ${l.w}">${esc(l.t)}</div>`).join("")}</div>${foot||""}</div>`)}
+function dstep(){if(D.i>=D.d.steps.length){star(3);dview(`<div class="stage done"><div class="pic" style="color:var(--gold)">★★★</div><h2 class="t">خلصت المحادثة</h2><button class="btn" onclick="dialog('${D.m}')">كررها</button></div>`);return}
+ const s=D.d.steps[D.i];D.log.push({w:"bot",t:s.b});dview(`<div class="hint" style="text-align:center">بيتكلم...</div>`);speak(s.b,false,dprompt)}
+function dprompt(){const s=D.d.steps[D.i];dview(`<div class="try">جرب تقول<b>${esc(s.hint)}</b></div><div style="text-align:center"><button class="mic" id="mic" onclick="dlisten()">🎤</button><div class="fb" id="fb"></div><div id="tb"></div></div>`)}
+function dreply(t){const s=D.d.steps[D.i],ok=s.ok.some(k=>norm(t).includes(k));D.log.push({w:"me",t});
+ if(ok){D.log.push({w:"bot",t:"Very good!"});D.i++;dview();speak("Very good!",false,dstep)}else{D.log.push({w:"bot",t:"Try again. Say: "+s.say});dview();speak("Try again. Say: "+s.say,false,dprompt)}}
+function dlisten(){const mic=document.getElementById("mic"),fb=document.getElementById("fb");fb.className="fb neu";fb.textContent="بيطلب إذن الميكروفون...";
+ listen(a=>dreply(a[0]),e=>{mic.classList.remove("on");fb.className="fb bad";fb.innerHTML=`<div class="alert">${MSG[e]||MSG.other}</div>`;if(needsTyping(e))document.getElementById("tb").innerHTML=typeBox("dreply")},()=>{mic.classList.add("on");fb.className="fb neu";fb.textContent="اتكلم دلوقتي..."})}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+welcome();
+</script></body></html>
