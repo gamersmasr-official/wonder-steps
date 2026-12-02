@@ -69,6 +69,8 @@ h2.t{font-size:26px;margin:0 0 6px;font-weight:700}p.sub{color:var(--mut);margin
 .bub.me{background:var(--ac);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
 .who-line{display:flex;align-items:center;gap:12px;margin-bottom:12px}.who-line .ic{font-size:34px;width:54px;height:54px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px #1d1b3a12}
 .try{background:#fff;border-radius:18px;padding:12px 14px;text-align:center;color:var(--mut);font-size:14px}.try b{display:block;color:var(--ink);font-size:18px;direction:ltr;margin-top:2px}
+.note{font-size:12.5px;color:var(--mut);line-height:1.7;margin-top:8px}.lnk{border:0;background:none;color:var(--ac);font:inherit;font-weight:600;font-size:14px;cursor:pointer;margin-top:6px;padding:6px}
+.try .chip{margin-top:10px}
 .done{text-align:center}.done .pic{font-size:72px}
 </style>
 </head>
@@ -123,6 +125,7 @@ denied:"الميكروفون متقفل لهذا الموقع. دوس على أ�
 "no-mic":"مش لاقي ميكروفون في الجهاز.",network:"التعرف على الصوت محتاج إنترنت. اتأكد من الاتصال.",
 none:"ما سمعتش حاجة. دوس على الميكروفون وقول الكلمة بصوت واضح.",other:"حصلت مشكلة في الميكروفون. جرب تاني أو اكتب الإجابة."};
 const needsTyping=e=>["insecure","no-sr","denied","no-mic","other"].includes(e);
+const NOTE=`<div class="note">ملاحظة: التعرف على الصوت ممكن يتم عن طريق خدمة الكلام الخاصة بالمتصفح (حسب المتصفح اللي بتستخدمه). تقدر تتعلم وتجاوب بالكتابة بدل الصوت.</div>`;
 const typeBox=(fn)=>`<div class="tin"><input id="ti" placeholder="type here" autocomplete="off" onkeydown="if(event.key=='Enter')${fn}(document.getElementById('ti').value)"><button onclick="${fn}(document.getElementById('ti').value)">OK</button></div>`;
 const star=n=>{S.stars+=n;save()};
 const bar=(m)=>`<div class="top"><button class="back" onclick="${m}" aria-label="رجوع">→</button><div class="pill"><b>★</b> ${S.stars}</div></div>`;
@@ -141,7 +144,7 @@ function learn(){const {u,i,m}=cur,it=u.items[i];
  view(`<div class="screen">${bar(`courses('${m}')`)}<div class="prog"><i style="width:${i/(u.items.length+5)*100}%"></i></div>
  <div class="stage"><div class="pic">${it[2]}</div><div class="en">${esc(it[0])}</div><div class="ar">${esc(it[1])}</div>
  <div class="acts"><button class="chip" onclick="speak(cur.u.items[cur.i][0])">🔊 اسمع</button><button class="chip" onclick="speak(cur.u.items[cur.i][0],true)">🐢 ببطء</button></div>
- <button class="mic" id="mic" onclick="rep()" aria-label="رددها">🎤</button><div class="hint">دوس وقول الكلمة</div><div class="fb" id="fb"></div><div id="tb"></div></div>
+ <button class="mic" id="mic" onclick="rep()" aria-label="رددها">🎤</button><div class="hint">دوس وقول الكلمة</div><div class="fb" id="fb"></div><button class="lnk" onclick="document.getElementById('tb').innerHTML=typeBox('chk')">⌨️ اكتب بدل الصوت</button><div id="tb"></div>${NOTE}</div>
  <div class="next"><button class="btn" onclick="nextCard()">${i==u.items.length-1?"ابدأ الاختبار":"التالي"}</button></div></div>`);
  setTimeout(()=>speak(it[0]),300)}
 function rep(){const it=cur.u.items[cur.i],fb=document.getElementById("fb"),mic=document.getElementById("mic");
@@ -172,7 +175,7 @@ function dview(foot){const d=D.d;view(`<div class="screen">${bar(`courses('${D.m
  <div class="chat">${D.log.map(l=>`<div class="bub ${l.w}">${esc(l.t)}</div>`).join("")}</div>${foot||""}</div>`)}
 function dstep(){if(D.i>=D.d.steps.length){star(3);dview(`<div class="stage done"><div class="pic" style="color:var(--gold)">★★★</div><h2 class="t">خلصت المحادثة</h2><button class="btn" onclick="dialog('${D.m}')">كررها</button></div>`);return}
  const s=D.d.steps[D.i];D.log.push({w:"bot",t:s.b});dview(`<div class="hint" style="text-align:center">بيتكلم...</div>`);speak(s.b,false,dprompt)}
-function dprompt(){const s=D.d.steps[D.i];dview(`<div class="try">جرب تقول<b>${esc(s.hint)}</b></div><div style="text-align:center"><button class="mic" id="mic" onclick="dlisten()">🎤</button><div class="fb" id="fb"></div><div id="tb"></div></div>`)}
+function dprompt(){const s=D.d.steps[D.i];dview(`<div class="try">جرب تقول<b>${esc(s.hint)}</b><button class="chip" onclick="dreply(D.d.steps[D.i].say)">اضغط لاستخدام الرد ده</button></div><div style="text-align:center"><button class="mic" id="mic" onclick="dlisten()">🎤</button><div class="fb" id="fb"></div><button class="lnk" onclick="document.getElementById('tb').innerHTML=typeBox('dreply')">⌨️ اكتب بدل الصوت</button><div id="tb"></div>${NOTE}</div>`)}
 function dreply(t){const s=D.d.steps[D.i],ok=s.ok.some(k=>norm(t).includes(k));D.log.push({w:"me",t});
  if(ok){D.log.push({w:"bot",t:"Very good!"});D.i++;dview();speak("Very good!",false,dstep)}else{D.log.push({w:"bot",t:"Try again. Say: "+s.say});dview();speak("Try again. Say: "+s.say,false,dprompt)}}
 function dlisten(){const mic=document.getElementById("mic"),fb=document.getElementById("fb");fb.className="fb neu";fb.textContent="بيطلب إذن الميكروفون...";
